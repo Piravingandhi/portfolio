@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piravin G — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1417;
+    --bg-soft:#151B1F;
+    --card:#171E22;
+    --ink:#E8EDEF;
+    --ink-soft:#A7B2B8;
+    --ink-faint:#6C787E;
+    --accent:#5FB8C9;
+    --accent-soft:rgba(95,184,201,0.12);
+    --line:#26302F;
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--body); font-size:15.5px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(15,20,23,0.86);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:var(--display); font-weight:700; font-size:16px; letter-spacing:-.01em;}
+  .nav-links{display:flex; gap:30px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:13.5px; text-decoration:none; color:var(--ink-soft); font-weight:500;
+    border-bottom:2px solid transparent; padding-bottom:4px; transition:color .2s ease, border-color .2s ease;
+  }
+  .nav-links a:hover{color:var(--ink); border-color:var(--accent);}
+  .nav-cta{
+    font-size:13px; font-weight:600; color:var(--bg); background:var(--ink);
+    padding:9px 16px; text-decoration:none; transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--accent);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  header.hero{padding:88px 0 72px; border-bottom:1px solid var(--line);}
+  .hero-grid{display:flex; gap:44px; align-items:center;}
+  .avatar{
+    flex-shrink:0; width:112px; height:112px; border-radius:50%;
+    background:var(--accent); color:var(--bg); display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-weight:700; font-size:36px;
+  }
+  .eyebrow{font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin-bottom:12px;}
+  h1.name{font-family:var(--display); font-weight:700; font-size:clamp(32px,5vw,44px); margin:0 0 8px; letter-spacing:-.01em;}
+  .role-line{font-size:17px; color:var(--ink-soft); margin:0 0 18px; font-weight:500;}
+  .summary{color:var(--ink-soft); max-width:560px; font-size:15px; margin-bottom:26px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-size:13.5px; font-weight:600; text-decoration:none; padding:11px 20px;
+    border:1px solid var(--line); color:var(--ink); transition:border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn--solid{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .btn--solid:hover{background:var(--accent); border-color:var(--accent);}
+  .btn:not(.btn--solid):hover{border-color:var(--accent); color:var(--accent);}
+  @media (max-width:640px){ .hero-grid{flex-direction:column; align-items:flex-start; text-align:left;} }
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  section:nth-of-type(even){background:var(--bg-soft);}
+  .section-head{display:flex; align-items:center; gap:12px; margin-bottom:32px;}
+  .section-index{
+    font-family:var(--display); font-size:12.5px; font-weight:600; color:var(--accent);
+    width:28px; height:28px; border:1px solid var(--accent); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  h2{font-family:var(--display); font-weight:700; font-size:clamp(22px,3vw,27px); margin:0; letter-spacing:-.01em;}
+
+  /* ---------- about ---------- */
+  .about-body{max-width:640px; font-size:16px; color:var(--ink-soft);}
+  .about-body strong{color:var(--ink); font-weight:600;}
+
+  /* ---------- timeline (education + experience) ---------- */
+  .timeline-item{display:flex; gap:20px;}
+  .timeline-rail{display:flex; flex-direction:column; align-items:center; flex-shrink:0; width:14px;}
+  .timeline-dot{width:12px; height:12px; border-radius:50%; background:var(--accent); margin-top:6px;}
+  .timeline-line{flex:1; width:1px; background:var(--line); margin-top:6px;}
+  .timeline-card{
+    background:var(--card); border:1px solid var(--line); padding:24px 26px; flex:1; margin-bottom:24px;
+  }
+  .timeline-top{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:10px;}
+  .timeline-title{font-family:var(--display); font-weight:600; font-size:17px;}
+  .timeline-org{color:var(--ink-soft); font-size:14px; margin-top:3px;}
+  .timeline-date{font-size:12.5px; color:var(--ink-faint); white-space:nowrap; font-weight:500;}
+  ul.bullets{margin:14px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  ul.bullets li{margin-bottom:8px;}
+  ul.bullets li:last-child{margin-bottom:0;}
+  .cgpa-line{font-size:13.5px; color:var(--ink-soft); margin-top:6px;}
+  .cgpa-line strong{color:var(--accent);}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .tag{font-size:11.5px; font-weight:500; color:var(--accent); background:var(--accent-soft); padding:5px 11px;}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px;}
+  .skill-group{border-top:2px solid var(--ink); padding-top:14px;}
+  .skill-label{font-size:12px; font-weight:600; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{font-size:13px; color:var(--ink-soft); border:1px solid var(--line); padding:6px 12px; background:var(--card);}
+  @media (max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .proj-card{
+    background:var(--card); border:1px solid var(--line); padding:24px 22px; display:flex; flex-direction:column; gap:12px;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .proj-card:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,0,0,0.35);}
+  .proj-num{font-family:var(--display); font-size:12px; font-weight:600; color:var(--ink-faint);}
+  .proj-title{font-family:var(--display); font-weight:600; font-size:16px; margin:0;}
+  .proj-desc{font-size:13.5px; color:var(--ink-soft); flex:1;}
+  .proj-desc ul{margin:0; padding-left:16px;}
+  .proj-desc li{margin-bottom:6px;}
+  @media (max-width:860px){ .proj-grid{grid-template-columns:1fr;} }
+
+  /* ---------- interests ---------- */
+  .interest-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .interest-chip{font-size:13px; color:var(--ink); border:1px solid var(--line); background:var(--card); padding:8px 16px;}
+
+  /* ---------- footer / contact ---------- */
+  footer{padding:64px 0 56px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:28px;}
+  .footer-title{font-family:var(--display); font-weight:700; font-size:26px; max-width:400px;}
+  .footer-links{display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
+  .footer-links a{font-size:13.5px; text-decoration:none; color:var(--ink-soft); transition:color .2s ease;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-note{font-size:12px; color:var(--ink-faint); margin-top:36px; border-top:1px solid var(--line); padding-top:20px;}
+  @media (max-width:640px){ .footer-links{align-items:flex-start;} }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Piravin G</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:gandhipiravingandhi@gmail.com">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="avatar">PG</div>
+    <div>
+      <div class="eyebrow">Portfolio · Chennai, India</div>
+      <h1 class="name">Piravin G</h1>
+      <p class="role-line">AI/ML Engineer — Computer Vision &amp; Applied Systems</p>
+      <p class="summary">Final-year AI &amp; ML undergraduate working across computer vision, applied research, and full-stack systems — from real-time object detection to negotiation-focused AI frameworks. Comfortable moving from a research idea to a working product.</p>
+      <div class="cta-row">
+        <a class="btn btn--solid" href="mailto:gandhipiravingandhi@gmail.com">Email</a>
+        <a class="btn" href="https://github.com/Piravingandhi" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/piravin-gandhi" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-index">01</div>
+      <h2>About</h2>
+    </div>
+    <p class="about-body reveal">I'm a Computer Science and Engineering undergraduate at Hindustan Institute of Technology and Science, specializing in <strong>Artificial Intelligence and Machine Learning</strong>. My work sits at the intersection of computer vision, applied research, and software engineering — I like taking a model from a research idea to something that runs reliably on real data. Recent focus areas include <strong>real-time object detection</strong>, <strong>facial emotion recognition</strong>, and early-stage research into <strong>multi-agent negotiation systems</strong>.</p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-index">02</div>
+      <h2>Education</h2>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-rail"><div class="timeline-dot"></div></div>
+      <div class="timeline-card">
+        <div class="timeline-top">
+          <div>
+            <div class="timeline-title">Hindustan Institute of Technology and Science, Chennai</div>
+            <div class="timeline-org">Bachelor of Technology — Computer Science and Engineering</div>
+          </div>
+          <div class="timeline-date">Aug 2024 – May 2028</div>
+        </div>
+        <div class="cgpa-line">Specialization: Artificial Intelligence and Machine Learning &nbsp;·&nbsp; CGPA: <strong>8.78</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-index">03</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-label">Programming</div>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">R</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-label">ML &amp; AI</div>
+        <div class="chip-row">
+          <span class="chip">Supervised Learning</span><span class="chip">Deep Learning</span><span class="chip">Transfer Learning</span><span class="chip">Neural Networks</span><span class="chip">Predictive Analytics</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-label">Frameworks &amp; Libraries</div>
+        <div class="chip-row">
+          <span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">Keras</span><span class="chip">OpenCV</span><span class="chip">DeepFace</span><span class="chip">YOLO</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">SimPy</span><span class="chip">Flask</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-label">Tools</div>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Jupyter Notebook</span><span class="chip">Google Colab</span><span class="chip">VS Code</span><span class="chip">REST API</span><span class="chip">Prompt Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-index">04</div>
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-rail"><div class="timeline-dot"></div></div>
+      <div class="timeline-card">
+        <div class="timeline-top">
+          <div>
+            <div class="timeline-title">Artificial Intelligence Intern</div>
+            <div class="timeline-org">NoviTech Private Ltd, Chennai</div>
+          </div>
+          <div class="timeline-date">Feb 2025 – Mar 2025</div>
+        </div>
+        <ul class="bullets">
+          <li>Developed real-time object detection models using YOLO and OpenCV, reaching 92% mean Average Precision (mAP) on custom validation datasets.</li>
+          <li>Built a facial emotion recognition system with a deep CNN classifying 7 emotion categories, achieving over 90% classification accuracy.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">YOLO + OpenCV</span>
+          <span class="tag">Deep CNN</span>
+          <span class="tag">92% mAP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-index">05</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <h3 class="proj-title">Warehouse Management System</h3>
+        <div class="proj-desc">
+          <ul>
+            <li>Desktop inventory system with automated stock tracking, full CRUD operations, and efficient database handling.</li>
+            <li>Structured UI workflow built with OOP principles to improve usability and cut down operational errors.</li>
+          </ul>
+        </div>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">DBMS</span><span class="tag">OOP</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">02</div>
+        <h3 class="proj-title">Donation Management Application</h3>
+        <div class="proj-desc">
+          <ul>
+            <li>Donation platform connecting donors and recipients through an intuitive, responsive interface.</li>
+            <li>Backend validation and optimized data processing for reliable, streamlined database integration.</li>
+          </ul>
+        </div>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">Web Dev</span><span class="tag">Database</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
+        <h3 class="proj-title">KNOT — Knowledge Negotiation Optimizing Technique</h3>
+        <div class="proj-desc">
+          <ul>
+            <li>Contributed to research and documentation for an autonomous negotiation AI framework for commercial dealmaking and contract negotiation.</li>
+            <li>Explored LLMs, reinforcement learning, game theory, and multi-agent systems for negotiation workflows.</li>
+            <li>Helped structure the AI architecture and workflow design, documented to academic publication standards.</li>
+          </ul>
+        </div>
+        <div class="tag-row"><span class="tag">LLMs</span><span class="tag">RL</span><span class="tag">Game Theory</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:44px;">
+      <div class="skill-label" style="margin-bottom:14px;">Areas of Interest</div>
+      <div class="interest-row reveal">
+        <span class="interest-chip">Artificial Intelligence &amp; Machine Learning</span>
+        <span class="interest-chip">Software Development</span>
+        <span class="interest-chip">Full-Stack Web Development</span>
+        <span class="interest-chip">System Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-title">Open to AI/ML and software engineering opportunities.</div>
+      <div class="footer-links">
+        <a href="mailto:gandhipiravingandhi@gmail.com">gandhipiravingandhi@gmail.com</a>
+        <a href="tel:+919025803079">+91 9025803079</a>
+        <a href="https://linkedin.com/in/piravin-gandhi" target="_blank" rel="noopener">linkedin.com/in/piravin-gandhi</a>
+        <a href="https://github.com/Piravingandhi" target="_blank" rel="noopener">github.com/Piravingandhi</a>
+      </div>
+    </div>
+    <div class="footer-note">Chennai, Tamil Nadu 603103 &nbsp;·&nbsp; Piravin G, 2026</div>
+  </div>
+</footer>
+
+<script>
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+
+</body>
+</html>
